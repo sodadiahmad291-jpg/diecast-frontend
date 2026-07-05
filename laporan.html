@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><a href="index.html" class="sidebar-brand">DiecastData</a></div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" href="dashboard.html">📊 Dashboard</a>
+      <a class="sidebar-link" href="barang.html">📦 Barang</a>
+      <a class="sidebar-link" href="transaksi.html">💳 Transaksi</a>
+      <a class="sidebar-link" href="booking.html">📋 Booking</a>
+      <a class="sidebar-link active" href="laporan.html">📈 Laporan</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">D</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">—</div>
+          <div class="user-role">Owner</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="page-title">Laporan</h1>
+        <p class="page-sub">Ringkasan penjualan per periode.</p>
+      </div>
+    </header>
+
+    <div class="section-block" style="margin-bottom:16px">
+      <h2 class="section-heading">Filter Periode</h2>
+      <div class="filter-bar" style="margin-bottom:0">
+        <select class="search-input" style="flex:0;min-width:140px" id="inputBulan">
+          <option value="">Semua Bulan</option>
+          <option value="1">Januari</option><option value="2">Februari</option>
+          <option value="3">Maret</option><option value="4">April</option>
+          <option value="5">Mei</option><option value="6">Juni</option>
+          <option value="7">Juli</option><option value="8">Agustus</option>
+          <option value="9">September</option><option value="10">Oktober</option>
+          <option value="11">November</option><option value="12">Desember</option>
+        </select>
+        <select class="search-input" style="flex:0;min-width:120px" id="inputTahun">
+          <option value="">Semua Tahun</option>
+          <option value="2024">2024</option><option value="2025">2025</option>
+          <option value="2026">2026</option><option value="2027">2027</option>
+        </select>
+        <button class="btn-primary-sm" onclick="loadLaporan()">Tampilkan</button>
+        <button class="btn-sm" onclick="resetFilter()">Reset</button>
+      </div>
+    </div>
+
+    <div id="hasilLaporan" style="display:none">
+      <div class="laporan-periode" id="labelPeriode">—</div>
+      <div class="cards-grid">
+        <div class="stat-card accent-blue">
+          <div class="stat-card-label">Total Omset</div>
+          <div class="stat-card-value" id="laporanOmset">—</div>
+          <div class="stat-card-hint">Total penjualan periode ini</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Total Modal</div>
+          <div class="stat-card-value" id="laporanModal">—</div>
+          <div class="stat-card-hint">Modal yang digunakan</div>
+        </div>
+        <div class="stat-card accent-orange">
+          <div class="stat-card-label">Total Komisi</div>
+          <div class="stat-card-value" id="laporanKomisi">—</div>
+          <div class="stat-card-hint">Komisi reseller (35%)</div>
+        </div>
+        <div class="stat-card accent-green">
+          <div class="stat-card-label">Profit Bersih</div>
+          <div class="stat-card-value" id="laporanBersih">—</div>
+          <div class="stat-card-hint">Profit owner setelah komisi</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyLaporan" class="section-block" style="text-align:center;padding:60px 24px">
+      <div style="font-size:48px;margin-bottom:16px">📈</div>
+      <div style="font-size:20px;font-weight:900;color:#0a0a0a;margin-bottom:8px;text-transform:uppercase;letter-spacing:-1px;font-family:'Arial Black',Arial,sans-serif">Pilih periode laporan</div>
+      <div style="font-size:13px;color:#999;font-family:Arial,sans-serif">Pilih bulan dan tahun, lalu klik Tampilkan.</div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/laporan.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Saya — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><a href="index.html" class="sidebar-brand">DiecastData</a></div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" href="katalog.html">📦 Katalog Barang</a>
+      <a class="sidebar-link active" href="booking-reseller.html">📋 Booking Saya</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">R</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">—</div>
+          <div class="user-role">Reseller</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="page-title">Booking Saya</h1>
+        <p class="page-sub">Daftar booking yang kamu buat.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sm" onclick="loadBooking()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="filterStatus('', this)">Semua</button>
+      <button class="filter-chip" onclick="filterStatus('ACTIVE', this)">Active</button>
+      <button class="filter-chip" onclick="filterStatus('COMPLETED', this)">Completed</button>
+      <button class="filter-chip" onclick="filterStatus('CANCELLED', this)">Cancelled</button>
+    </div>
+
+    <div class="section-block">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pembooking</th><th>Barang</th><th>Jumlah</th><th>Harga Booking</th><th>Batas Bayar</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bodyBooking">
+            <tr><td colspan="6" class="table-empty">Memuat...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/booking-reseller.js"></script>
+</body>
+</html>

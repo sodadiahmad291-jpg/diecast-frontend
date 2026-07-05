@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barang — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><a href="index.html" class="sidebar-brand">DiecastData</a></div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" href="dashboard.html">📊 Dashboard</a>
+      <a class="sidebar-link active" href="barang.html">📦 Barang</a>
+      <a class="sidebar-link" href="transaksi.html">💳 Transaksi</a>
+      <a class="sidebar-link" href="booking.html">📋 Booking</a>
+      <a class="sidebar-link" href="laporan.html">📈 Laporan</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">D</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">—</div>
+          <div class="user-role">Owner</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="page-title">Barang</h1>
+        <p class="page-sub">Kelola inventory diecast lo.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary-sm" onclick="openTambah()">+ Tambah</button>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <input class="search-input" type="text" id="searchInput" placeholder="Cari nama barang..." oninput="handleSearch()" />
+      <select class="search-input" style="flex:0;width:auto;min-width:140px" onchange="handleFilterParkir(this.value)">
+        <option value="">Semua Status</option>
+        <option value="false">Aktif</option>
+        <option value="true">Parkir</option>
+      </select>
+    </div>
+
+    <div class="section-block">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nama Barang</th><th>Harga Modal Avg</th><th>Harga Jual</th><th>Stok</th><th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyBarang">
+            <tr><td colspan="6" class="table-empty">Memuat...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalBarang" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalBarangTitle">Tambah Barang</h3>
+      <p class="modal-sub" id="modalBarangSub">Nama sama = otomatis restock.</p>
+      <div class="form-group">
+        <label class="form-label">Nama Barang</label>
+        <input class="form-input" type="text" id="inputNama" placeholder="contoh: Hot Wheels BMW M3" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Modal (Rp)</label>
+        <input class="form-input" type="number" id="inputModal" placeholder="contoh: 50000" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Jual Perkiraan (Rp)</label>
+        <input class="form-input" type="number" id="inputHargaJual" placeholder="contoh: 75000" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stok</label>
+        <input class="form-input" type="number" id="inputStok" placeholder="contoh: 5" min="1" />
+      </div>
+      <div class="form-group" id="groupParkir" style="display:none">
+        <label class="form-label">Status Parkir</label>
+        <select class="form-input" id="inputParkir">
+          <option value="false">Aktif</option>
+          <option value="true">Parkir</option>
+        </select>
+      </div>
+      <div id="barangError" class="form-error" style="display:none"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalBarang')">Batal</button>
+        <button class="btn-modal-confirm" onclick="handleSubmitBarang()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalHapus" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title">Hapus Barang</h3>
+      <p class="modal-sub" id="hapusNama">Yakin ingin menghapus barang ini?</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalHapus')">Batal</button>
+        <button class="btn-modal-confirm" style="background:#ff3b30;border-color:#ff3b30" id="btnHapusOk">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/barang.js"></script>
+</body>
+</html>

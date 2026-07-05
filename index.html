@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiecastData — Manajemen Bisnis Diecast</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <nav id="navbar">
+    <a class="nav-logo" href="#">DiecastData</a>
+    <div class="nav-links">
+      <a class="nav-link" href="#fitur">Fitur</a>
+      <a class="nav-link" href="#akses">Akses</a>
+      <a class="nav-link" href="https://diecast-api.onrender.com/swagger-ui/index.html" target="_blank">API Docs</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-btn" href="login.html">Masuk →</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-tag">Manajemen Bisnis Diecast</span>
+      <h1 class="hero-title">Kontrol<br>penuh.<br><span>Bisnis</span><br>lo.</h1>
+      <p class="hero-sub">Inventory, transaksi, booking, laporan keuangan — semua terintegrasi dan real-time.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="login.html">Mulai sekarang</a>
+        <a class="btn-secondary" href="#fitur">Lihat fitur →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Dompet keuangan terpisah</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" style="color:#BFFF00">35%</div>
+        <div class="hero-stat-label">Komisi reseller otomatis</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" style="color:#f5f0e8">JWT</div>
+        <div class="hero-stat-label">Autentikasi aman</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bento" id="fitur">
+
+    <!-- ROW 1: Inventory (besar) | Keuangan | Role Access -->
+    <div class="cell cell-black" style="grid-column:1/5;grid-row:1/4">
+      <div class="cell-label">Inventory</div>
+      <div class="cell-value" style="color:#FFE500;font-size:52px;line-height:1">Auto</div>
+      <p style="font-size:12px;color:#666;font-family:Arial,sans-serif;margin-top:14px;line-height:1.8">Stok berkurang otomatis saat terjual. Weighted average modal dihitung ulang setiap restock.</p>
+      <div style="position:absolute;bottom:20px;left:20px"><span class="tag" style="border-color:#333;color:#555">📦 Barang</span></div>
+    </div>
+    <div class="cell cell-yellow" style="grid-column:5/9;grid-row:1/3">
+      <div class="cell-label">Keuangan</div>
+      <div class="cell-value" style="font-size:34px">Real-time</div>
+      <div class="cell-sub">Saldo per dompet, omset, profit, ROI</div>
+    </div>
+    <div class="cell cell-black" style="grid-column:9/13;grid-row:1/3">
+      <div class="cell-label">Role Access</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <div style="flex:1;border:2px solid #FFE500;padding:12px;text-align:center">
+          <div style="font-size:12px;font-weight:900;color:#FFE500;text-transform:uppercase">Owner</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;font-family:Arial,sans-serif">Full access</div>
+        </div>
+        <div style="flex:1;border:2px solid #BFFF00;padding:12px;text-align:center">
+          <div style="font-size:12px;font-weight:900;color:#BFFF00;text-transform:uppercase">Reseller</div>
+          <div style="font-size:10px;color:#555;margin-top:4px;font-family:Arial,sans-serif">Limited</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: (Inventory lanjut) | Booking | Laporan -->
+    <div class="cell cell-lime" style="grid-column:5/8;grid-row:3/5">
+      <div class="cell-label">Booking</div>
+      <div class="cell-value" style="font-size:24px;line-height:1.1">Reserve<br>Otomatis</div>
+    </div>
+    <div class="cell cell-white" style="grid-column:8/13;grid-row:3/5">
+      <div class="cell-label">Laporan Bulanan</div>
+      <div style="display:flex;gap:16px;margin-top:12px;align-items:flex-end">
+        <div>
+          <div style="font-size:10px;color:#999;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px">Omset</div>
+          <div style="font-size:28px;font-weight:900;letter-spacing:-1px">2.3jt</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:#999;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px">Profit</div>
+          <div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:#1a7f37">618k</div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:#999;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px">ROI</div>
+          <div style="font-size:28px;font-weight:900;letter-spacing:-1px">16.6%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Security | Live API | Stack -->
+    <div class="cell cell-black" style="grid-column:1/5;grid-row:4/6">
+      <div class="cell-label">Security</div>
+      <div class="cell-value" style="color:#FFE500;font-size:40px">JWT</div>
+      <div class="cell-sub">BCrypt · Rate limit · CORS</div>
+    </div>
+    <div class="cell cell-yellow" style="grid-column:5/9;grid-row:5/7">
+      <div class="cell-label">Live API</div>
+      <div class="cell-value" style="font-size:40px">Render</div>
+      <div class="cell-sub">24/7 · Swagger docs live</div>
+    </div>
+    <div class="cell cell-white" style="grid-column:9/13;grid-row:5/7">
+      <div class="cell-label">Stack</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="cell cell-lime" style="grid-column:1/5;grid-row:6/7">
+      <div style="display:flex;align-items:center;justify-content:space-between;height:100%">
+        <div class="cell-label" style="margin:0">Rate Limiting</div>
+        <div style="font-size:22px;font-weight:900;color:#0a0a0a">10 req/min</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="role-section" id="akses">
+    <h2 class="role-section-title">Dua level <span>akses.</span></h2>
+    <p class="role-section-sub">Owner punya kontrol penuh. Reseller cukup yang perlu mereka tahu.</p>
+    <div class="role-grid">
+      <div class="role-card role-card-owner">
+        <span class="role-badge">Owner</span>
+        <div class="role-title">Kontrol penuh</div>
+        <ul class="role-list">
+          <li><span class="role-check-owner">✓</span> Dashboard keuangan</li>
+          <li><span class="role-check-owner">✓</span> Laporan bulanan</li>
+          <li><span class="role-check-owner">✓</span> Manajemen barang</li>
+          <li><span class="role-check-owner">✓</span> Batalkan transaksi</li>
+          <li><span class="role-check-owner">✓</span> Cairkan profit & komisi</li>
+          <li><span class="role-check-owner">✓</span> Semua endpoint API</li>
+        </ul>
+      </div>
+      <div class="role-card role-card-reseller">
+        <span class="role-badge">Reseller</span>
+        <div class="role-title">Akses terbatas</div>
+        <ul class="role-list">
+          <li><span class="role-check-reseller">✓</span> Katalog barang (tanpa harga modal)</li>
+          <li><span class="role-check-reseller">✓</span> Proses penjualan</li>
+          <li><span class="role-check-reseller">✓</span> Buat booking</li>
+          <li class="role-denied"><span>✗</span> Dashboard keuangan</li>
+          <li class="role-denied"><span>✗</span> Laporan & reset komisi</li>
+          <li class="role-denied"><span>✗</span> Hapus / edit barang</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="cta-strip-text">Siap kelola bisnis<br>diecast lo? <s>Gratis.</s></div>
+    <a class="btn-cta" href="login.html">Buat akun →</a>
+  </div>
+
+  <footer>
+    <span class="footer-logo">DiecastData</span>
+    <div class="footer-links">
+      <a class="footer-link" href="https://diecast-api.onrender.com/swagger-ui/index.html" target="_blank">API Docs</a>
+      <a class="footer-link" href="https://github.com/PanduKamil/diecast-api" target="_blank">GitHub</a>
+    </div>
+    <span class="footer-copy">© 2026 DiecastData · Spring Boot · Supabase · Render</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><a href="index.html" class="sidebar-brand">DiecastData</a></div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link active" href="dashboard.html">📊 Dashboard</a>
+      <a class="sidebar-link" href="barang.html">📦 Barang</a>
+      <a class="sidebar-link" href="transaksi.html">💳 Transaksi</a>
+      <a class="sidebar-link" href="booking.html">📋 Booking</a>
+      <a class="sidebar-link" href="laporan.html">📈 Laporan</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">D</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">—</div>
+          <div class="user-role">Owner</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Ringkasan keuangan bisnis lo.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <section class="cards-grid">
+      <div class="stat-card">
+        <div class="stat-card-label">Dana Belanja Modal</div>
+        <div class="stat-card-value" id="danaModal">—</div>
+        <div class="stat-card-hint">Saldo tersedia untuk kulakan</div>
+      </div>
+      <div class="stat-card accent-green">
+        <div class="stat-card-label">Profit Sekarang</div>
+        <div class="stat-card-value" id="profitSaatIni">—</div>
+        <div class="stat-card-hint">Belum dicairkan</div>
+      </div>
+      <div class="stat-card accent-orange">
+        <div class="stat-card-label">Komisi Reseller</div>
+        <div class="stat-card-value" id="komisiSaatIni">—</div>
+        <div class="stat-card-hint">Belum dicairkan</div>
+      </div>
+      <div class="stat-card accent-blue">
+        <div class="stat-card-label">Total Omset</div>
+        <div class="stat-card-value" id="totalOmset">—</div>
+        <div class="stat-card-hint">All-time penjualan</div>
+      </div>
+      <div class="stat-card accent-purple">
+        <div class="stat-card-label">Profit All-Time</div>
+        <div class="stat-card-value" id="profitAllTime">—</div>
+        <div class="stat-card-hint">Total profit bersih</div>
+      </div>
+      <div class="stat-card accent-gold">
+        <div class="stat-card-label">ROI</div>
+        <div class="stat-card-value" id="roiPersen">—</div>
+        <div class="stat-card-hint">Return on Investment</div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">Aksi Cepat</h2>
+      <div class="actions-row">
+        <button class="btn-action" onclick="showSuntikModal()">💰 Suntik Modal</button>
+        <button class="btn-action btn-action-green" onclick="konfirmasiReset('profit')">✅ Cairkan Profit</button>
+        <button class="btn-action btn-action-orange" onclick="konfirmasiReset('reseller')">✅ Cairkan Komisi</button>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-row">
+        <h2 class="section-heading">Transaksi Terbaru</h2>
+        <a class="link-more" href="transaksi.html">Lihat semua →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Barang</th><th>Jumlah</th><th>Harga Jual</th><th>Komisi</th><th>Tanggal</th>
+            </tr>
+          </thead>
+          <tbody id="bodyTransaksi">
+            <tr><td colspan="5" class="table-empty">Memuat...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modalSuntik" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title">Suntik Modal</h3>
+      <p class="modal-sub">Tambah dana belanja ke dompet MODAL.</p>
+      <div class="form-group">
+        <label class="form-label">Jumlah (Rp)</label>
+        <input class="form-input" type="number" id="inputSuntik" placeholder="contoh: 500000" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Keterangan</label>
+        <input class="form-input" type="text" id="inputKetSuntik" placeholder="contoh: Modal bulan Juli" />
+      </div>
+      <div id="suntikError" class="form-error" style="display:none"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalSuntik')">Batal</button>
+        <button class="btn-modal-confirm" onclick="handleSuntik()">Suntik</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalKonfirmasi" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title" id="konfirmasiTitle">Konfirmasi</h3>
+      <p class="modal-sub" id="konfirmasiSub">Yakin?</p>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalKonfirmasi')">Batal</button>
+        <button class="btn-modal-confirm" id="btnKonfirmasiOk">Ya, lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

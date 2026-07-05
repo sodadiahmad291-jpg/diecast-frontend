@@ -1,0 +1,335 @@
+/* ── BRUTALIST DESIGN SYSTEM — FULLY RESPONSIVE ─────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+  background: #f5f0e8;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOKENS ──────────────────────────────────────────── */
+:root {
+  --yellow: #FFE500;
+  --lime: #BFFF00;
+  --black: #0a0a0a;
+  --white: #f5f0e8;
+  --border: 3px solid #0a0a0a;
+  --shadow: 5px 5px 0 #0a0a0a;
+  --shadow-sm: 3px 3px 0 #0a0a0a;
+  --pad: clamp(16px, 4vw, 40px);
+}
+
+/* ── NAV ─────────────────────────────────────────────── */
+#navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--black);
+  border-bottom: var(--border);
+  padding: 0 var(--pad); height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-size: clamp(14px, 2.5vw, 18px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -1px;
+  text-decoration: none; text-transform: uppercase;
+}
+.nav-links { display: flex; }
+.nav-link {
+  color: #666; font-size: clamp(9px, 1.2vw, 11px); font-weight: 700;
+  text-decoration: none; padding: 0 clamp(10px, 2vw, 20px);
+  text-transform: uppercase; letter-spacing: 1px;
+  border-right: 1px solid #222;
+  display: flex; align-items: center; height: 52px;
+  transition: color 0.15s;
+}
+.nav-link:last-child { border-right: none; }
+.nav-link:hover { color: var(--yellow); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-btn {
+  background: var(--yellow); color: var(--black);
+  font-size: clamp(9px, 1.2vw, 11px); font-weight: 900;
+  padding: 9px clamp(12px, 2vw, 18px);
+  border: 2px solid var(--black); cursor: pointer;
+  text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: 3px 3px 0 #fff;
+  text-decoration: none; display: inline-flex; align-items: center;
+  transition: all 0.1s;
+}
+.nav-btn:hover { transform: translate(1px,1px); box-shadow: 2px 2px 0 #fff; }
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero {
+  background: var(--black);
+  padding: clamp(40px, 6vw, 80px) var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 48px);
+  border-bottom: var(--border);
+}
+.hero-left { border-right: 3px solid #222; padding-right: clamp(20px, 4vw, 48px); }
+.hero-tag {
+  background: var(--lime); color: var(--black);
+  font-size: clamp(8px, 1.2vw, 10px); font-weight: 900;
+  padding: 5px 12px; display: inline-block;
+  margin-bottom: clamp(16px, 3vw, 24px);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.hero-title {
+  font-size: clamp(32px, 6vw, 68px);
+  font-weight: 900; color: var(--white);
+  line-height: 0.95; letter-spacing: clamp(-2px, -0.3vw, -3px);
+  text-transform: uppercase; margin-bottom: clamp(16px, 3vw, 24px);
+}
+.hero-title span { color: var(--yellow); }
+.hero-sub {
+  font-size: clamp(12px, 1.5vw, 14px); color: #666;
+  line-height: 1.7; font-family: Arial, sans-serif;
+  font-weight: 400; margin-bottom: clamp(20px, 3vw, 32px);
+}
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.hero-right {
+  padding-left: clamp(20px, 4vw, 48px);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.hero-stat {
+  border: 2px solid #222; padding: clamp(14px, 2vw, 20px);
+  background: #111; flex: 1;
+}
+.hero-stat-num {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 900;
+  color: var(--yellow); letter-spacing: -2px; line-height: 1;
+}
+.hero-stat-label {
+  font-size: clamp(8px, 1vw, 10px); color: #555;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-top: 4px; font-family: Arial, sans-serif;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn-primary {
+  background: var(--yellow); color: var(--black);
+  font-size: clamp(12px, 1.5vw, 14px); font-weight: 900;
+  padding: clamp(10px, 1.5vw, 13px) clamp(18px, 3vw, 28px);
+  border: var(--border); cursor: pointer;
+  text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: var(--shadow); text-decoration: none;
+  display: inline-block; transition: all 0.1s; white-space: nowrap;
+}
+.btn-primary:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 #0a0a0a; }
+.btn-primary:active { transform: translate(5px,5px); box-shadow: none; }
+
+.btn-secondary {
+  background: transparent; color: var(--white);
+  font-size: clamp(12px, 1.5vw, 14px); font-weight: 900;
+  padding: clamp(10px, 1.5vw, 13px) clamp(18px, 3vw, 28px);
+  border: 2px solid #444; cursor: pointer;
+  text-transform: uppercase; letter-spacing: 1px;
+  text-decoration: none; display: inline-block;
+  transition: all 0.15s; white-space: nowrap;
+}
+.btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+.btn-cta {
+  background: var(--black); color: var(--yellow);
+  font-size: clamp(13px, 1.8vw, 16px); font-weight: 900;
+  padding: clamp(12px, 2vw, 16px) clamp(24px, 4vw, 36px);
+  border: 3px solid var(--black); cursor: pointer;
+  text-transform: uppercase; letter-spacing: 1px;
+  box-shadow: 5px 5px 0 #0a0a0a; text-decoration: none;
+  display: inline-block; transition: all 0.1s; white-space: nowrap;
+}
+.btn-cta:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 #0a0a0a; }
+
+/* ── BENTO GRID — FLUID ──────────────────────────────── */
+.bento {
+  padding: var(--pad);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(6, clamp(80px, 10vw, 110px));
+  gap: clamp(5px, 0.8vw, 10px);
+  background: var(--white);
+}
+.cell {
+  border: var(--border); padding: clamp(14px, 2vw, 22px);
+  box-shadow: var(--shadow); overflow: hidden; position: relative;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.cell:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #0a0a0a; }
+.cell-black { background: var(--black); color: var(--white); }
+.cell-yellow { background: var(--yellow); color: var(--black); }
+.cell-lime { background: var(--lime); color: var(--black); }
+.cell-white { background: var(--white); color: var(--black); }
+
+.cell-label {
+  font-size: clamp(7px, 1vw, 9px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: 2px;
+  opacity: 0.4; margin-bottom: clamp(6px, 1vw, 10px);
+}
+.cell-value {
+  font-size: clamp(24px, 3.5vw, 40px); font-weight: 900;
+  letter-spacing: -1px; line-height: 1;
+}
+.cell-sub {
+  font-size: clamp(10px, 1.2vw, 12px); font-family: Arial, sans-serif;
+  opacity: 0.55; margin-top: 6px; line-height: 1.5;
+}
+
+.tag {
+  display: inline-block; font-size: clamp(8px, 1vw, 9px); font-weight: 900;
+  padding: 4px 8px; text-transform: uppercase; letter-spacing: 1px;
+  border: 2px solid currentColor;
+}
+
+/* ── ROLE SECTION ────────────────────────────────────── */
+.role-section {
+  background: var(--black);
+  border-top: var(--border); border-bottom: var(--border);
+  padding: clamp(40px, 6vw, 64px) var(--pad);
+}
+.role-section-title {
+  font-size: clamp(24px, 4vw, 48px); font-weight: 900;
+  color: var(--white); text-transform: uppercase;
+  letter-spacing: clamp(-1px, -0.2vw, -2px); margin-bottom: 8px;
+}
+.role-section-title span { color: var(--yellow); }
+.role-section-sub {
+  font-size: clamp(12px, 1.5vw, 14px); color: #555;
+  font-family: Arial, sans-serif; margin-bottom: clamp(24px, 4vw, 40px);
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.role-card {
+  border: var(--border); padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--shadow);
+}
+.role-card-owner { background: var(--yellow); }
+.role-card-reseller { background: #111; }
+.role-badge {
+  font-size: clamp(9px, 1vw, 10px); font-weight: 900;
+  padding: 5px 12px; border: 2px solid currentColor;
+  text-transform: uppercase; letter-spacing: 2px;
+  display: inline-block; margin-bottom: 14px;
+}
+.role-card-owner .role-badge { color: var(--black); border-color: var(--black); }
+.role-card-reseller .role-badge { color: var(--lime); border-color: var(--lime); }
+.role-title {
+  font-size: clamp(18px, 2.5vw, 24px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: -1px; margin-bottom: 16px;
+}
+.role-card-owner .role-title { color: var(--black); }
+.role-card-reseller .role-title { color: var(--white); }
+.role-list { list-style: none; }
+.role-list li {
+  font-size: clamp(12px, 1.4vw, 13px); padding: 8px 0;
+  font-family: Arial, sans-serif;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  display: flex; align-items: center; gap: 10px;
+}
+.role-card-reseller .role-list li { border-bottom-color: rgba(255,255,255,0.06); }
+.role-list li:last-child { border-bottom: none; }
+.role-card-owner .role-list li { color: var(--black); }
+.role-card-reseller .role-list li { color: #888; }
+.role-check-owner { color: var(--black); font-weight: 900; }
+.role-check-reseller { color: var(--lime); font-weight: 900; }
+.role-denied { opacity: 0.3; }
+
+/* ── CTA STRIP ───────────────────────────────────────── */
+.cta-strip {
+  background: var(--yellow); border-top: var(--border);
+  padding: clamp(32px, 5vw, 56px) var(--pad);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: clamp(16px, 3vw, 24px);
+}
+.cta-strip-text {
+  font-size: clamp(22px, 4vw, 48px); font-weight: 900;
+  color: var(--black); text-transform: uppercase;
+  letter-spacing: clamp(-1px, -0.2vw, -2px); line-height: 1.1;
+}
+.cta-strip-text s { opacity: 0.25; text-decoration: line-through; }
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer {
+  background: var(--black); border-top: var(--border);
+  padding: clamp(20px, 3vw, 28px) var(--pad);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-logo {
+  font-size: clamp(13px, 1.8vw, 16px); font-weight: 900;
+  color: var(--yellow); text-transform: uppercase; letter-spacing: -1px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 0; }
+.footer-link {
+  font-size: clamp(9px, 1.1vw, 11px); color: #444;
+  text-decoration: none; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 0 clamp(10px, 1.5vw, 16px);
+  border-right: 1px solid #222; transition: color 0.15s;
+}
+.footer-link:last-child { border-right: none; }
+.footer-link:hover { color: var(--yellow); }
+.footer-copy {
+  font-size: clamp(9px, 1vw, 10px); color: #333;
+  text-transform: uppercase; letter-spacing: 1px;
+  font-family: Arial, sans-serif;
+}
+
+/* ── RESPONSIVE — TABLET (< 900px) ──────────────────── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-left {
+    padding-right: 0; border-right: none;
+    border-bottom: 3px solid #222; padding-bottom: clamp(24px, 4vw, 32px);
+    margin-bottom: clamp(16px, 3vw, 24px);
+  }
+  .hero-right {
+    padding-left: 0; flex-direction: row; flex-wrap: wrap;
+  }
+  .hero-stat { flex: 1; min-width: clamp(100px, 25vw, 150px); }
+
+  /* Bento tablet — 6 kolom */
+  .bento {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: clamp(90px, 14vw, 130px);
+  }
+  .bento .cell { grid-column: unset !important; grid-row: unset !important; }
+  .bento .cell:nth-child(1) { grid-column: span 3; grid-row: span 2; }
+  .bento .cell:nth-child(2) { grid-column: span 3; grid-row: span 1; }
+  .bento .cell:nth-child(3) { grid-column: span 3; grid-row: span 1; }
+  .bento .cell:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+  .bento .cell:nth-child(5) { grid-column: span 4; grid-row: span 2; }
+  .bento .cell:nth-child(6) { grid-column: span 3; grid-row: span 1; }
+  .bento .cell:nth-child(7) { grid-column: span 3; grid-row: span 1; }
+  .bento .cell:nth-child(8) { grid-column: span 3; grid-row: span 1; }
+  .bento .cell:last-child { display: none; }
+}
+
+/* ── RESPONSIVE — MOBILE (< 600px) ──────────────────── */
+@media (max-width: 600px) {
+  .hero-ctas { flex-direction: column; }
+  .btn-primary, .btn-secondary { text-align: center; width: 100%; }
+
+  /* Bento mobile — flat stack */
+  .bento {
+    display: flex !important;
+    flex-direction: column;
+    padding: 12px; gap: 8px;
+  }
+  .bento .cell {
+    grid-column: unset !important; grid-row: unset !important;
+    min-height: clamp(90px, 20vw, 120px);
+  }
+  .bento .cell:last-child { display: none; }
+
+  .role-grid { grid-template-columns: 1fr; }
+  .cta-strip { flex-direction: column; text-align: center; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+}

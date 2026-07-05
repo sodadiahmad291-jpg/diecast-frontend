@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><a href="index.html" class="sidebar-brand">DiecastData</a></div>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link active" href="katalog.html">📦 Katalog Barang</a>
+      <a class="sidebar-link" href="booking-reseller.html">📋 Booking Saya</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">R</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">—</div>
+          <div class="user-role">Reseller</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="logout()">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="page-title">Katalog</h1>
+        <p class="page-sub">Pilih barang untuk dijual atau di-booking.</p>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <input class="search-input" type="text" id="searchInput" placeholder="Cari nama barang..." oninput="handleSearch()" />
+    </div>
+
+    <div class="katalog-grid" id="katalogGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:#999;font-family:Arial,sans-serif">Memuat katalog...</div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalJual" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title">Jual Barang</h3>
+      <p class="modal-sub" id="jualBarangNama">—</p>
+      <div class="form-group">
+        <label class="form-label">Jumlah</label>
+        <input class="form-input" type="number" id="jualJumlah" value="1" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Jual (Rp)</label>
+        <input class="form-input" type="number" id="jualHarga" placeholder="contoh: 75000" min="1" />
+      </div>
+      <div id="jualError" class="form-error" style="display:none"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalJual')">Batal</button>
+        <button class="btn-modal-confirm" onclick="handleJual()">Jual</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalBooking" style="display:none">
+    <div class="modal-card">
+      <h3 class="modal-title">Buat Booking</h3>
+      <p class="modal-sub" id="bookingBarangNama">—</p>
+      <div class="form-group">
+        <label class="form-label">Nama Pembooking</label>
+        <input class="form-input" type="text" id="bookingNama" placeholder="Nama pembeli" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Jumlah</label>
+        <input class="form-input" type="number" id="bookingJumlah" value="1" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Harga Booking (Rp)</label>
+        <input class="form-input" type="number" id="bookingHarga" placeholder="contoh: 70000" min="1" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Batas Pembayaran</label>
+        <input class="form-input" type="date" id="bookingBatas" />
+      </div>
+      <div id="bookingError" class="form-error" style="display:none"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal('modalBooking')">Batal</button>
+        <button class="btn-modal-confirm" onclick="handleBooking()">Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/katalog.js"></script>
+</body>
+</html>

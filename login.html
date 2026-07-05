@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — DiecastData</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">DiecastData</a>
+    <div class="nav-actions">
+      <a class="nav-btn" href="index.html">← Kembali</a>
+    </div>
+  </nav>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Masuk</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Daftar</button>
+      </div>
+
+      <div id="formLogin">
+        <h1 class="auth-title">Selamat<br>datang.</h1>
+        <p class="auth-sub">Masuk ke akun DiecastData lo.</p>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-input" type="text" id="loginUsername" placeholder="contoh: dudus" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div id="loginError" class="form-error" style="display:none"></div>
+        <button class="btn-form" id="btnLogin" onclick="handleLogin()">Masuk →</button>
+      </div>
+
+      <div id="formRegister" style="display:none">
+        <h1 class="auth-title">Buat<br>akun.</h1>
+        <p class="auth-sub">Daftar sekarang, gratis.</p>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input class="form-input" type="text" id="regUsername" placeholder="contoh: reseller1" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <div id="registerError" class="form-error" style="display:none"></div>
+        <div id="registerSuccess" class="form-success" style="display:none"></div>
+        <button class="btn-form" id="btnRegister" onclick="handleRegister()">Daftar →</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
