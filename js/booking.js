@@ -42,19 +42,18 @@ async function loadBooking(page = 0) {
 
     if (!items.length) {
       tbody.innerHTML = '<tr><td colspan="7" class="table-empty">Tidak ada booking.</td></tr>';
-      document.getElementById('pagination').innerHTML = '';
       return;
     }
 
     tbody.innerHTML = items.map(b => `
       <tr>
-        <td><strong>${b.namaPembooking || '-'}</strong></td>
-        <td>${b.namaBarang || '-'}</td>
-        <td>${b.jumlah}</td>
-        <td>${formatRupiah(b.hargaBooking)}</td>
-        <td>${formatDate(b.batasPembayaran)}</td>
-        <td><span class="badge ${badgeClass(b.status)}">${b.status}</span></td>
-        <td>
+        <td data-label="Pembooking"><strong>${b.namaPembooking || '-'}</strong></td>
+        <td data-label="Barang">${b.namaBarang || '-'}</td>
+        <td data-label="Jumlah">${b.jumlah}</td>
+        <td data-label="Harga">${formatRupiah(b.hargaBooking)}</td>
+        <td data-label="Batas">${formatDate(b.batasPembayaran)}</td>
+        <td data-label="Status"><span class="badge ${badgeClass(b.status)}">${b.status}</span></td>
+        <td data-label="Aksi">
           ${b.status === 'ACTIVE' ? `
             <button class="btn-table-action btn-table-success" onclick="openLunas(${b.id}, '${escHtml(b.namaPembooking)}', '${escHtml(b.namaBarang)}')">Lunas</button>
             <button class="btn-table-action btn-table-danger" onclick="openBatal(${b.id})">Batal</button>
@@ -63,7 +62,8 @@ async function loadBooking(page = 0) {
       </tr>
     `).join('');
 
-    document.getElementById('pagination').innerHTML = '';
+    const pag = document.getElementById('pagination');
+    if (pag) pag.innerHTML = '';
   } catch (e) {
     tbody.innerHTML = '<tr><td colspan="7" class="table-empty">Gagal memuat data.</td></tr>';
   }
