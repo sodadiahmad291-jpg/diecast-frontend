@@ -1,5 +1,6 @@
 # DiecastData Frontend
 
+
 Frontend untuk sistem manajemen bisnis diecast/hotwheels. Vanilla HTML/CSS/JS dengan Neo-Brutalist design system — hitam, kuning, lime, border tebal, shadow keras.
 
 ---
